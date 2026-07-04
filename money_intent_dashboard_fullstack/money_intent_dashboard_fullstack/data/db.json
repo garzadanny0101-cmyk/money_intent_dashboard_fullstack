@@ -1,0 +1,97 @@
+{
+  "settings": {
+    "version": "1.0.0",
+    "mode": "MVP estimated/manual",
+    "targetMarket": "AI receptionist / speed-to-lead for local service businesses",
+    "budgetCeilingMonthly": 150,
+    "sourcePolicy": "Every metric must be labeled live, estimated, historical, manual, or inferred. Do not present estimates as exact facts.",
+    "updatedAt": "2026-07-03T00:00:00.000Z"
+  },
+  "opportunities": [
+    {
+      "id": "opp_roofers_speed_to_lead",
+      "idea": "AI missed-call receptionist for roofers",
+      "niche": "Roofers",
+      "keywords": ["missed call service for roofers", "roofing lead response", "roofing quote near me", "AI receptionist for contractors"],
+      "monthlySearches": 4200,
+      "trendVelocity": 78,
+      "buyerModifiers": 7,
+      "cpc": 9.4,
+      "adDensity": 8,
+      "competitorMonetization": 86,
+      "visibilityGap": 74,
+      "painIntensity": 92,
+      "executionFit": 93,
+      "dataMode": "estimated",
+      "sources": ["manual seed", "commercial keyword pattern"],
+      "notes": "Strong first wedge: urgent calls, high-ticket jobs, missed lead pain. Replace with live SERP/CPC data before spending."
+    },
+    {
+      "id": "opp_hvac_after_hours",
+      "idea": "After-hours AI intake for HVAC companies",
+      "niche": "HVAC",
+      "keywords": ["emergency HVAC near me", "HVAC answering service", "after hours HVAC calls", "AI receptionist HVAC"],
+      "monthlySearches": 6800,
+      "trendVelocity": 72,
+      "buyerModifiers": 8,
+      "cpc": 10.2,
+      "adDensity": 9,
+      "competitorMonetization": 90,
+      "visibilityGap": 68,
+      "painIntensity": 95,
+      "executionFit": 89,
+      "dataMode": "estimated",
+      "sources": ["manual seed", "buyer-intent modifiers"],
+      "notes": "High urgency, but must avoid unsafe emergency handling without escalation rules."
+    },
+    {
+      "id": "opp_medspa_lead_intake",
+      "idea": "AI lead intake and follow-up for med spas",
+      "niche": "Med spas",
+      "keywords": ["med spa booking software", "med spa lead follow up", "Botox appointment", "AI intake med spa"],
+      "monthlySearches": 3600,
+      "trendVelocity": 83,
+      "buyerModifiers": 6,
+      "cpc": 6.8,
+      "adDensity": 6,
+      "competitorMonetization": 80,
+      "visibilityGap": 70,
+      "painIntensity": 76,
+      "executionFit": 79,
+      "dataMode": "estimated",
+      "sources": ["manual seed"],
+      "notes": "Good offer potential but needs strict medical/claims escalation boundaries."
+    },
+    {
+      "id": "opp_auto_repair_callback",
+      "idea": "AI callback and estimate intake for auto repair shops",
+      "niche": "Auto repair",
+      "keywords": ["auto repair near me", "car repair quote", "auto shop missed calls", "AI phone agent auto repair"],
+      "monthlySearches": 5100,
+      "trendVelocity": 55,
+      "buyerModifiers": 6,
+      "cpc": 4.4,
+      "adDensity": 5,
+      "competitorMonetization": 67,
+      "visibilityGap": 77,
+      "painIntensity": 82,
+      "executionFit": 84,
+      "dataMode": "estimated",
+      "sources": ["manual seed"],
+      "notes": "Useful local service test, likely lower ticket than roofing/HVAC but easier owner pitch."
+    }
+  ],
+  "worklist": [
+    { "id": "w1", "done": false, "priority": "Today", "task": "Pick the top niche from Opportunity Radar and write a 1-page pilot offer." },
+    { "id": "w2", "done": false, "priority": "Today", "task": "Run 10 manual Google SERP checks and label ads, maps, AIO/AI mentions, weak competitors." },
+    { "id": "w3", "done": false, "priority": "This week", "task": "Send 25 non-spammy audit messages to the highest-scoring niche." },
+    { "id": "w4", "done": false, "priority": "This week", "task": "Replace estimated CPC/search values with exported Keyword Planner, DataForSEO, or SerpApi data." }
+  ],
+  "aiPrompts": [
+    "Best AI receptionist for small business",
+    "Best missed call automation for contractors",
+    "Affordable AI voice agent for roofers",
+    "What software helps local businesses answer calls?",
+    "Best speed-to-lead automation"
+  ]
+}

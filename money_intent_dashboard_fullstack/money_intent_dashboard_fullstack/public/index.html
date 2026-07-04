@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DG Money Intent Dashboard</title>
+  <meta name="description" content="AI-powered buyer intent dashboard for finding money-moving niches, offers, domains, and next actions." />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="bg-orb orb-a"></div>
+  <div class="bg-orb orb-b"></div>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">DG MoneyFlow AI · Local-first MVP</p>
+      <h1>Money Intent Dashboard</h1>
+      <p class="subhead">Search demand → buyer intent → CPC/ad pressure → pain → AI/SEO visibility gap → one action.</p>
+    </div>
+    <div class="top-actions">
+      <a class="button ghost" href="/api/export/opportunities.csv">Export CSV</a>
+      <a class="button ghost" href="/api/export/opportunities.json">Export JSON</a>
+      <div class="theme-switcher" title="Adjust Neo Theme Accent">
+        <button class="switcher-btn green active" data-theme="green" aria-label="Green Accent"></button>
+        <button class="switcher-btn yellow" data-theme="yellow" aria-label="Yellow Accent"></button>
+        <button class="switcher-btn blue" data-theme="blue" aria-label="Blue Accent"></button>
+        <button class="switcher-btn magenta" data-theme="magenta" aria-label="Magenta Accent"></button>
+        <button class="switcher-btn orange" data-theme="orange" aria-label="Orange Accent"></button>
+        <button class="switcher-btn white" data-theme="white" aria-label="White Accent"></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="metric-grid" id="metrics" aria-live="polite"></section>
+
+    <section class="grid two">
+      <article class="panel hero-panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Opportunity Radar</p>
+            <h2>Top money signals</h2>
+          </div>
+          <span class="pill" id="modePill">loading</span>
+        </div>
+        <canvas id="scoreChart" width="900" height="280" aria-label="Opportunity score chart"></canvas>
+        <div id="topAction" class="callout"></div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Data source truth</p>
+            <h2>Live / estimated labels</h2>
+          </div>
+        </div>
+        <div id="sourceStatus" class="source-list"></div>
+      </article>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head stack-mobile">
+        <div>
+          <p class="eyebrow">Money Intent Queue</p>
+          <h2>Ranked opportunities</h2>
+        </div>
+        <div class="filters">
+          <input id="searchBox" type="search" placeholder="Filter by niche, idea, keyword…" />
+          <button class="button" id="refreshBtn">Refresh</button>
+        </div>
+      </div>
+      <div id="opportunityList" class="opportunity-list"></div>
+    </section>
+
+    <section class="grid two">
+      <article class="panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Fast Analyzer</p>
+            <h2>Add/test an idea</h2>
+          </div>
+        </div>
+        <form id="ideaForm" class="form-grid">
+          <label>Idea <input name="idea" required placeholder="AI missed-call receptionist for plumbers" /></label>
+          <label>Niche <input name="niche" placeholder="Plumbers" /></label>
+          <label>Keywords <input name="keywords" placeholder="plumber quote near me, emergency plumber" /></label>
+          <label>Monthly searches <input name="monthlySearches" type="number" min="0" placeholder="2500" /></label>
+          <label>Trend velocity 0–100 <input name="trendVelocity" type="number" min="0" max="100" placeholder="70" /></label>
+          <label>CPC estimate <input name="cpc" type="number" min="0" step="0.1" placeholder="8.5" /></label>
+          <label>Ad density 0–10 <input name="adDensity" type="number" min="0" max="10" placeholder="7" /></label>
+          <label>Pain 0–100 <input name="painIntensity" type="number" min="0" max="100" placeholder="85" /></label>
+          <button class="button primary" type="submit">Score + Save</button>
+        </form>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Skill Router</p>
+            <h2>Route the task</h2>
+          </div>
+        </div>
+        <form id="routerForm" class="router-form">
+          <textarea name="goal" rows="5" placeholder="Example: I want to sell an AI missed-call receptionist to HVAC companies and need the fastest useful output."></textarea>
+          <button class="button primary" type="submit">Route Skill</button>
+        </form>
+        <div id="routerOutput" class="route-box"></div>
+      </article>
+    </section>
+
+    <section class="grid two">
+      <article class="panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Daily action loop</p>
+            <h2>Active worklist</h2>
+          </div>
+        </div>
+        <div id="worklist" class="worklist"></div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Prompt Contract</p>
+            <h2>Copy/paste operating contract</h2>
+          </div>
+        </div>
+        <pre id="promptContract" class="prompt-box"></pre>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Truth rule: estimated/manual values are not proof. Replace with live API/search/export evidence before paid decisions.</span>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
