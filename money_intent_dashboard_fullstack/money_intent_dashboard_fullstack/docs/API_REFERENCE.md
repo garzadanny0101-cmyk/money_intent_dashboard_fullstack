@@ -6,7 +6,7 @@ Base URL: `http://localhost:3000`
 Returns app status and adapter configuration labels.
 
 ## GET /api/dashboard
-Returns settings, summary metrics, scored opportunities, worklist, skills, prompts, and source status.
+Returns settings, summary metrics, scored opportunities, worklist, skills, prompts, scan targets, latest market scan, and source status.
 
 ## GET /api/opportunities
 Returns opportunities ranked by Money Intent Score.
@@ -34,6 +34,40 @@ Scores a raw opportunity object without saving it.
 
 ## POST /api/analyze
 Creates an inferred score from a niche/idea/keyword seed without saving it.
+
+## GET /api/market-scans
+Returns stored SEO / GEO / AI Overview scan history.
+
+## POST /api/market-scan/run
+Runs the saved market scan targets and stores a timestamped scan.
+
+Optional body:
+
+```json
+{
+  "scanTargets": [
+    {
+      "idea": "AI Overview optimization for plumbers",
+      "niche": "Plumbers",
+      "query": "AI Overview optimization for plumbers",
+      "sourceType": "manual"
+    }
+  ],
+  "searchConsoleRows": [
+    {
+      "page": "/ai-seo",
+      "query": "ai seo",
+      "clicks": 4,
+      "previousClicks": 2,
+      "impressions": 100,
+      "position": 12.4,
+      "sourceType": "manual"
+    }
+  ]
+}
+```
+
+Guardrail: scan output labels estimates and does not make ranking guarantees.
 
 ## POST /api/route-skill
 Routes a messy user goal to the best AI skill.

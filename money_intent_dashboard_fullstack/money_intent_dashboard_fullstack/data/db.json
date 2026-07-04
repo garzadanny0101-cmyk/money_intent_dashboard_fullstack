@@ -1,7 +1,7 @@
 {
   "settings": {
     "version": "1.0.0",
-    "mode": "MVP estimated/manual",
+    "mode": "Premium scanner MVP estimated/manual",
     "targetMarket": "AI receptionist / speed-to-lead for local service businesses",
     "budgetCeilingMonthly": 150,
     "sourcePolicy": "Every metric must be labeled live, estimated, historical, manual, or inferred. Do not present estimates as exact facts.",
@@ -81,6 +81,65 @@
       "notes": "Useful local service test, likely lower ticket than roofing/HVAC but easier owner pitch."
     }
   ],
+  "scanTargets": [
+    {
+      "id": "scan_ai_geo_local_services",
+      "idea": "AI search visibility audit for local service businesses",
+      "niche": "AI SEO / GEO services",
+      "query": "AI SEO services for local business",
+      "keywords": ["AI SEO services", "GEO audit", "AI Overview optimization"],
+      "monthlySearches": 900,
+      "trendVelocity": 72,
+      "buyerModifiers": 5,
+      "cpc": 6.5,
+      "adDensity": 5,
+      "competitorMonetization": 72,
+      "aiVisibilityGap": 82,
+      "painIntensity": 78,
+      "executionFit": 88,
+      "aiOverviewPresent": false,
+      "aiOverviewCitations": [],
+      "sourceType": "estimated",
+      "sources": ["manual/default scan seed"],
+      "manualResults": [
+        {
+          "title": "AI SEO agency for local businesses",
+          "url": "https://example.com/ai-seo-local-business",
+          "snippet": "Estimated competitor placeholder. Replace with manual SERP evidence.",
+          "sourceType": "estimated"
+        }
+      ]
+    },
+    {
+      "id": "scan_ai_receptionist_hvac",
+      "idea": "AI receptionist for HVAC companies",
+      "niche": "HVAC",
+      "query": "AI receptionist for HVAC companies",
+      "keywords": ["AI receptionist HVAC", "HVAC answering service", "after hours HVAC calls"],
+      "monthlySearches": 1600,
+      "trendVelocity": 76,
+      "buyerModifiers": 7,
+      "cpc": 9.5,
+      "adDensity": 8,
+      "competitorMonetization": 86,
+      "aiVisibilityGap": 74,
+      "painIntensity": 92,
+      "executionFit": 91,
+      "aiOverviewPresent": false,
+      "aiOverviewCitations": [],
+      "sourceType": "estimated",
+      "sources": ["manual/default scan seed"],
+      "manualResults": [
+        {
+          "title": "HVAC answering service",
+          "url": "https://example.com/hvac-answering-service",
+          "snippet": "Estimated competitor placeholder. Replace with manual SERP evidence.",
+          "sourceType": "estimated"
+        }
+      ]
+    }
+  ],
+  "marketScans": [],
   "worklist": [
     { "id": "w1", "done": false, "priority": "Today", "task": "Pick the top niche from Opportunity Radar and write a 1-page pilot offer." },
     { "id": "w2", "done": false, "priority": "Today", "task": "Run 10 manual Google SERP checks and label ads, maps, AIO/AI mentions, weak competitors." },

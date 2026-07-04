@@ -6,6 +6,7 @@ const path = require('path');
 const { URL } = require('url');
 const { attachScore, scoreOpportunity, opportunityFromSeed } = require('./lib/scoring');
 const { SKILLS, routeSkill } = require('./lib/router');
+const { runMarketScan } = require('./lib/marketScan');
 
 const PORT = Number(process.env.PORT || 3000);
 const ROOT = __dirname;
@@ -29,6 +30,15 @@ function readDb() {
 function writeDb(db) {
   db.settings.updatedAt = new Date().toISOString();
   fs.writeFileSync(DB_PATH, JSON.stringify(db, null, 2));
+}
+
+function ensureDbShape(db) {
+  db.opportunities = Array.isArray(db.opportunities) ? db.opportunities : [];
+  db.worklist = Array.isArray(db.worklist) ? db.worklist : [];
+  db.aiPrompts = Array.isArray(db.aiPrompts) ? db.aiPrompts : [];
+  db.scanTargets = Array.isArray(db.scanTargets) ? db.scanTargets : [];
+  db.marketScans = Array.isArray(db.marketScans) ? db.marketScans : [];
+  return db;
 }
 
 function send(res, status, payload, type = 'application/json; charset=utf-8') {
@@ -101,7 +111,7 @@ function dataSourceStatus() {
 }
 
 async function api(req, res, pathname, searchParams) {
-  const db = readDb();
+  const db = ensureDbShape(readDb());
 
   if (req.method === 'GET' && pathname === '/api/health') {
     return send(res, 200, {
@@ -127,6 +137,8 @@ async function api(req, res, pathname, searchParams) {
       worklist: db.worklist,
       skills: SKILLS,
       aiPrompts: db.aiPrompts,
+      scanTargets: db.scanTargets,
+      latestMarketScan: db.marketScans[0] || null,
       dataSources: dataSourceStatus(),
     });
   }
@@ -163,6 +175,28 @@ async function api(req, res, pathname, searchParams) {
         stopRule: 'Stop expanding when the next action is clear enough to test with 25 prospects.',
       },
     });
+  }
+
+  if (req.method === 'GET' && pathname === '/api/market-scans') {
+    return send(res, 200, db.marketScans);
+  }
+
+  if (req.method === 'POST' && pathname === '/api/market-scan/run') {
+    const body = await parseBody(req);
+    const scan = runMarketScan({
+      scanTargets: body.scanTargets || db.scanTargets,
+      searchConsoleRows: body.searchConsoleRows || [],
+    });
+    db.marketScans.unshift(scan);
+    db.marketScans = db.marketScans.slice(0, 20);
+
+    const existingIds = new Set(db.opportunities.map((opp) => opp.id));
+    for (const opportunity of scan.opportunities) {
+      if (!existingIds.has(opportunity.id)) db.opportunities.push(opportunity);
+    }
+
+    writeDb(db);
+    return send(res, 201, scan);
   }
 
   if (req.method === 'GET' && pathname === '/api/skills') {

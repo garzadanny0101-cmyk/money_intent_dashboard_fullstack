@@ -12,11 +12,12 @@
   <div class="bg-orb orb-b"></div>
   <header class="topbar">
     <div>
-      <p class="eyebrow">DG MoneyFlow AI · Local-first MVP</p>
+      <p class="eyebrow">DG MoneyFlow AI - Premium scanner MVP</p>
       <h1>Money Intent Dashboard</h1>
-      <p class="subhead">Search demand → buyer intent → CPC/ad pressure → pain → AI/SEO visibility gap → one action.</p>
+      <p class="subhead">Search demand -> buyer intent -> CPC/ad pressure -> pain -> AI/SEO visibility gap -> one action.</p>
     </div>
     <div class="top-actions">
+      <button class="button primary" id="runScanBtn">Run Market Scan</button>
       <a class="button ghost" href="/api/export/opportunities.csv">Export CSV</a>
       <a class="button ghost" href="/api/export/opportunities.json">Export JSON</a>
       <div class="theme-switcher" title="Adjust Neo Theme Accent">
@@ -32,6 +33,31 @@
 
   <main class="shell">
     <section class="metric-grid" id="metrics" aria-live="polite"></section>
+
+    <section class="panel scan-panel">
+      <div class="panel-head stack-mobile">
+        <div>
+          <p class="eyebrow">SEO / GEO / AI Overview Scanner</p>
+          <h2>Market scan</h2>
+        </div>
+        <span class="pill" id="scanStatus">ready</span>
+      </div>
+      <div id="scanSummary" class="scan-summary"></div>
+      <div class="grid three">
+        <div>
+          <p class="mini-label">GEO checks</p>
+          <div id="geoChecks" class="mini-list"></div>
+        </div>
+        <div>
+          <p class="mini-label">Competitor watch</p>
+          <div id="competitorWatch" class="mini-list"></div>
+        </div>
+        <div>
+          <p class="mini-label">SEO truth source</p>
+          <div id="seoStatus" class="mini-list"></div>
+        </div>
+      </div>
+    </section>
 
     <section class="grid two">
       <article class="panel hero-panel">
@@ -64,7 +90,7 @@
           <h2>Ranked opportunities</h2>
         </div>
         <div class="filters">
-          <input id="searchBox" type="search" placeholder="Filter by niche, idea, keyword…" />
+          <input id="searchBox" type="search" placeholder="Filter by niche, idea, keyword..." />
           <button class="button" id="refreshBtn">Refresh</button>
         </div>
       </div>
@@ -84,10 +110,10 @@
           <label>Niche <input name="niche" placeholder="Plumbers" /></label>
           <label>Keywords <input name="keywords" placeholder="plumber quote near me, emergency plumber" /></label>
           <label>Monthly searches <input name="monthlySearches" type="number" min="0" placeholder="2500" /></label>
-          <label>Trend velocity 0–100 <input name="trendVelocity" type="number" min="0" max="100" placeholder="70" /></label>
+          <label>Trend velocity 0-100 <input name="trendVelocity" type="number" min="0" max="100" placeholder="70" /></label>
           <label>CPC estimate <input name="cpc" type="number" min="0" step="0.1" placeholder="8.5" /></label>
-          <label>Ad density 0–10 <input name="adDensity" type="number" min="0" max="10" placeholder="7" /></label>
-          <label>Pain 0–100 <input name="painIntensity" type="number" min="0" max="100" placeholder="85" /></label>
+          <label>Ad density 0-10 <input name="adDensity" type="number" min="0" max="10" placeholder="7" /></label>
+          <label>Pain 0-100 <input name="painIntensity" type="number" min="0" max="100" placeholder="85" /></label>
           <button class="button primary" type="submit">Score + Save</button>
         </form>
       </article>

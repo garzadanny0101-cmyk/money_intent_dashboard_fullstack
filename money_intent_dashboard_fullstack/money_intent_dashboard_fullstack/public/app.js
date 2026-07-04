@@ -23,11 +23,12 @@ function escapeHtml(value) {
 
 function renderMetrics(d) {
   const s = d.summary;
+  const latestScan = d.latestMarketScan;
   $('#metrics').innerHTML = [
     metric('Top score', `${s.topScore}/100`, `${s.topNiche || 'No niche'} leads today`),
     metric('Opportunities', s.opportunityCount, 'Ranked by money intent'),
     metric('Avg confidence', `${s.avgConfidence}%`, 'Estimated/manual until live data connected'),
-    metric('Budget target', `$${d.settings.budgetCeilingMonthly}/mo`, 'MVP ceiling before validation'),
+    metric('Last scan', latestScan ? new Date(latestScan.scannedAt).toLocaleString() : 'Not run', 'SEO / GEO / AI Overview scanner'),
   ].join('');
   $('#modePill').textContent = d.settings.mode;
 }
@@ -80,9 +81,60 @@ function renderSources(d) {
   $('#sourceStatus').innerHTML = d.dataSources.adapters.map((a) => `
     <div class="source-item">
       <strong>${escapeHtml(a.name)}</strong>
-      <p>${a.configured ? 'Configured/active' : 'Not configured'} · ${escapeHtml(a.status)}</p>
+      <p>${a.configured ? 'Configured/active' : 'Not configured'} - ${escapeHtml(a.status)}</p>
     </div>
   `).join('') + `<div class="callout">${escapeHtml(d.dataSources.truthRule)}</div>`;
+}
+
+function renderMarketScan(d) {
+  const scan = d.latestMarketScan;
+  if (!scan) {
+    $('#scanSummary').innerHTML = '<div class="callout">No market scan yet. Click Run Market Scan to score saved prompts, competitor gaps, GEO checks, and SEO source status.</div>';
+    $('#geoChecks').innerHTML = '<div class="mini-card">Awaiting scan.</div>';
+    $('#competitorWatch').innerHTML = '<div class="mini-card">Awaiting scan.</div>';
+    $('#seoStatus').innerHTML = '<div class="mini-card">Search Console connects after site verification.</div>';
+    return;
+  }
+
+  $('#scanStatus').textContent = scan.summary.topNiche || 'scanned';
+  $('#scanSummary').innerHTML = `
+    <div class="scan-kpis">
+      <div><strong>${escapeHtml(scan.summary.topScore)}</strong><span>top score</span></div>
+      <div><strong>${escapeHtml(scan.summary.targetCount)}</strong><span>targets</span></div>
+      <div><strong>${escapeHtml(scan.summary.competitorCount)}</strong><span>competitors</span></div>
+      <div><strong>${escapeHtml(scan.summary.aiOverviewPresentCount)}</strong><span>AI Overview hits</span></div>
+    </div>
+    <div class="callout">${escapeHtml(scan.summary.nextAction)}</div>
+  `;
+
+  $('#geoChecks').innerHTML = scan.geoChecks.map((row) => `
+    <div class="mini-card">
+      <strong>${escapeHtml(row.query)}</strong>
+      <p>${row.aiOverviewPresent ? 'AI Overview seen' : 'No AI Overview proof yet'} - ${escapeHtml(row.sourceType)}</p>
+      <p>${escapeHtml(row.geoGap)}</p>
+    </div>
+  `).join('');
+
+  $('#competitorWatch').innerHTML = scan.competitorWatch.slice(0, 5).map((row) => `
+    <div class="mini-card">
+      <strong>${escapeHtml(row.domain)}</strong>
+      <p>${escapeHtml(row.keyword)} - ${escapeHtml(row.sourceType)}</p>
+      <p>${escapeHtml(row.gaps.join(', ') || 'No gap labeled')}</p>
+    </div>
+  `).join('');
+
+  $('#seoStatus').innerHTML = `
+    <div class="mini-card">
+      <strong>${escapeHtml(scan.seo.status)}</strong>
+      <p>${escapeHtml(scan.sourcePolicy)}</p>
+    </div>
+    ${scan.seo.rows.slice(0, 3).map((row) => `
+      <div class="mini-card">
+        <strong>${escapeHtml(row.page)}</strong>
+        <p>${escapeHtml(row.query)} - ${escapeHtml(row.movement)} - pos ${escapeHtml(row.position)}</p>
+      </div>
+    `).join('')}
+  `;
 }
 
 function renderOpportunities() {
@@ -98,7 +150,7 @@ function renderOpportunities() {
         <div class="score-badge">${escapeHtml(s.score)}</div>
         <div>
           <div class="opp-title">${escapeHtml(opp.idea)}</div>
-          <div class="opp-meta">${escapeHtml(opp.niche)} · ${escapeHtml(s.grade)} grade · confidence ${escapeHtml(s.confidence)}% · ${escapeHtml(s.truthLabel)}</div>
+          <div class="opp-meta">${escapeHtml(opp.niche)} - ${escapeHtml(s.grade)} grade - confidence ${escapeHtml(s.confidence)}% - ${escapeHtml(s.truthLabel)}</div>
           <div class="opp-factors">${factors}</div>
         </div>
         <div class="next-action">${escapeHtml(s.nextAction)}</div>
@@ -138,6 +190,7 @@ function render(d) {
   renderMetrics(d);
   drawChart(d.opportunities);
   renderSources(d);
+  renderMarketScan(d);
   renderOpportunities();
   renderWorklist(d);
   renderPrompt(d);
@@ -158,6 +211,18 @@ function formObject(form) {
 }
 
 function setupEvents() {
+  $('#runScanBtn').addEventListener('click', async () => {
+    const btn = $('#runScanBtn');
+    btn.disabled = true;
+    btn.textContent = 'Scanning...';
+    try {
+      await api('/api/market-scan/run', { method: 'POST', body: JSON.stringify({}) });
+      await loadDashboard();
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Run Market Scan';
+    }
+  });
   $('#refreshBtn').addEventListener('click', loadDashboard);
   $('#searchBox').addEventListener('input', (event) => {
     state.filter = event.target.value;
